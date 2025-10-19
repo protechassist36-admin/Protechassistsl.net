@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Our Services - ProTech Assist SL Limited">
+    <title>Services - ProTech Assist SL Limited</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <style>
+         :root {
+            --primary-color: #0056b3;
+            --secondary-color: #f8f9fa;
+            --text-dark: #333;
+            --text-light: #666;
+            --border-color: #dee2e6;
+            --success-color: #28a745;
+            --info-color: #17a2b8;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: var(--text-dark);
+            line-height: 1.6;
+            padding-top: 56px;
+        }
+        /* Navigation */
+        
+        .navbar {
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            background-color: white !important;
+        }
+        
+        .navbar-brand {
+            font-weight: bold;
+            color: var(--primary-color) !important;
+            display: flex;
+            align-items: center;
+            perspective: 1000px;
+        }
+        
+        .logo-circle {
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            object-fit: cover;
+            border: 2px solid #fff;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            transform-style: preserve-3d;
+            transition: transform 0.6s;
+            position: relative;
+        }
+        
+        .logo-circle:hover {
+            transform: rotateY(180deg);
+        }
+        /* Hero Section */
+        
+        .hero-section {
+            background: linear-gradient(135deg, #0056b3 0%, #007bff 100%);
+            color: white;
+            padding: 120px 0 80px;
+            margin-top: -56px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('images/services-hero-bg.jpg') center/cover;
+            opacity: 0.1;
+        }
+        /* Service Cards */
+        
+        .service-card {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            padding: 30px;
+            margin-bottom: 30px;
+            transition: all 0.3s ease;
+            height: 100%;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: var(--primary-color);
+            transform: scaleX(0);
+            transition: transform 0.3s ease;
+        }
+        
+        .service-card:hover::before {
+            transform: scaleX(1);
+        }
+        
+        .service-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+        }
+        
+        .service-card i {
+            color: var(--primary-color);
+            font-size: 3rem;
+            margin-bottom: 20px;
+            transition: transform 0.3s ease;
+        }
+        
+        .service-card:hover i {
+            transform: scale(1.1);
+        }
+        
+        .service-card h4 {
+            color: var(--primary-color);
+            margin-bottom: 15px;
+        }
+        
+        .service-card ul {
+            margin-top: 20px;
+        }
+        
+        .service-card ul li {
+            margin-bottom: 10px;
+            padding: 5px 0;
+            transition: transform 0.3s ease;
+        }
+        
+        .service-card ul li:hover {
+            transform: translateX(5px);
+        }
+        /* Modal */
+        
+        .modal-content {
+            border-radius: 15px;
+            border: none;
+        }
+        
+        .modal-header {
+            background: var(--primary-color);
+            color: white;
+            border-radius: 15px 15px 0 0;
+        }
+        
+        .modal-body img {
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+        /* Animations */
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        /* Responsive */
+        
+        @media (max-width: 768px) {
+            .service-card {
+                margin-bottom: 20px;
+                padding: 20px;
+            }
+            .service-card i {
+                font-size: 2.5rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-light fixed-top">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center" href="index.html">
+                <img src="images/ProTech.png" alt="ProTech Assist" height="40" class="me-2 logo-circle">
+                <span>ProTech Assist</span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="services.html">Services</a></li>
+                    <li class="nav-item"><a class="nav-link" href="portfolio.html">Portfolio</a></li>
+                    <li class="nav-item"><a class="nav-link" href="blog.html">Blog</a></li>
+                    <li class="nav-item"><a class="nav-link" href="testimonials.html">Testimonials</a></li>
+                    <li class="nav-item"><a class="nav-link" href="faq.html">FAQ</a></li>
+                    <li class="nav-item"><a class="nav-link" href="careers.html">Careers</a></li>
+                    <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Services Header -->
+    <section class="hero-section">
+        <div class="container text-center">
+            <h1 class="display-4 mb-4" data-aos="fade-up">Our Services</h1>
+            <p class="lead" data-aos="fade-up" data-aos-delay="100">Comprehensive IT Solutions for Your Business</p>
+        </div>
+    </section>
+
+    <!-- Services Grid -->
+    <section class="py-5">
+        <div class="container">
+            <div class="row">
+                <!-- Web Development -->
+                <div class="col-md-4 mb-4" data-aos="fade-up">
+                    <div class="service-card">
+                        <div class="card-body">
+                            <i class="fas fa-laptop-code"></i>
+                            <h4>Web Development</h4>
+                            <p>Custom responsive websites and web applications built with modern technologies.</p>
+                            <ul class="list-unstyled">
+                                <li><i class="fas fa-check text-success me-2"></i>Responsive Design</li>
+                                <li><i class="fas fa-check text-success me-2"></i>E-commerce Solutions</li>
+                                <li><i class="fas fa-check text-success me-2"></i>Web Applications</li>
+                                <li><i class="fas fa-check text-success me-2"></i>Content Management Systems</li>
+                            </ul>
+                            <button class="btn btn-primary mt-3" data-bs-toggle="modal" data-bs-target="#webDevModal">Learn More</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Mobile Development -->
+                <div class="col-md-4 mb-4" data-aos="fade-up" data-aos-delay="100">
+                    <div class="service-card">
+                        <div class="card-body">
+                            <i class="fas fa-mobile-alt"></i>
+                            <h4>Mobile Development</h4>
+                            <p>Native and cross-platform mobile applications for iOS and Android.</p>
+                            <ul class="list-unstyled">
+                                <li><i class="fas fa-check text-success me-2"></i>iOS Apps</li>
+                                <li><i class="fas fa-check text-success me-2"></i>Android Apps</li>
+                                <li><i class="fas fa-check text-success me-2"></i>React Native</li>
+                                <li><i class="fas fa-check text-success me-2"></i>Flutter Development</li>
+                            </ul>
+                            <button class="btn btn-primary mt-3" data-bs-toggle="modal" data-bs-target="#mobileDevModal">Learn More</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Cloud Solutions -->
+                <div class="col-md-4 mb-4" data-aos="fade-up" data-aos-delay="200">
+                    <div class="service-card">
+                        <div class="card-body">
+                            <i class="fas fa-cloud"></i>
+                            <h4>Cloud Solutions</h4>
+                            <p>Scalable cloud infrastructure and migration services.</p>
+                            <ul class="list-unstyled">
+                                <li><i class="fas fa-check text-success me-2"></i>Cloud Migration</li>
+                                <li><i class="fas fa-check text-success me-2"></i>AWS Services</li>
+                                <li><i class="fas fa-check text-success me-2"></i>Microsoft Azure</li>
+                                <li><i class="fas fa-check text-success me-2"></i>Google Cloud Platform</li>
+                            </ul>
+                            <button class="btn btn-primary mt-3" data-bs-toggle="modal" data-bs-target="#cloudModal">Learn More</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- IT Security -->
+                <div class="col-md-4 mb-4" data-aos="fade-up" data-aos-delay="300">
+                    <div class="service-card">
+                        <div class="card-body">
+                            <i class="fas fa-shield-alt"></i>
+                            <h4>IT Security</h4>
+                            <p>Comprehensive security solutions to protect your digital assets.</p>
+                            <ul class="list-unstyled">
+                                <li><i class="fas fa-check text-success me-2"></i>Security Audits</li>
+                                <li><i class="fas fa-check text-success me-2"></i>Firewall Configuration</li>
+                                <li><i class="fas fa-check text-success me-2"></i>Data Encryption</li>
+                                <li><i class="fas fa-check text-success me-2"></i>Security Training</li>
+                            </ul>
+                            <button class="btn btn-primary mt-3" data-bs-toggle="modal" data-bs-target="#securityModal">Learn More</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Database Management -->
+                <div class="col-md-4 mb-4" data-aos="fade-up" data-aos-delay="400">
+                    <div class="service-card">
+                        <div class="card-body">
+                            <i class="fas fa-database"></i>
+                            <h4>Database Management</h4>
+                            <p>Efficient database design, optimization, and maintenance.</p>
+                            <ul class="list-unstyled">
+                                <li><i class="fas fa-check text-success me-2"></i>Database Design</li>
+                                <li><i class="fas fa-check text-success me-2"></i>Performance Optimization</li>
+                                <li><i class="fas fa-check text-success me-2"></i>Backup Solutions</li>
+                                <li><i class="fas fa-check text-success me-2"></i>Data Migration</li>
+                            </ul>
+                            <button class="btn btn-primary mt-3" data-bs-toggle="modal" data-bs-target="#dbModal">Learn More</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- IT Support -->
+                <div class="col-md-4 mb-4" data-aos="fade-up" data-aos-delay="500">
+                    <div class="service-card">
+                        <div class="card-body">
+                            <i class="fas fa-headset"></i>
+                            <h4>IT Support</h4>
+                            <p>24/7 technical support and maintenance services.</p>
+                            <ul class="list-unstyled">
+                                <li><i class="fas fa-check text-success me-2"></i>Remote Support</li>
+                                <li><i class="fas fa-check text-success me-2"></i>On-site Assistance</li>
+                                <li><i class="fas fa-check text-success me-2"></i>System Maintenance</li>
+                                <li><i class="fas fa-check text-success me-2"></i>Help Desk Services</li>
+                            </ul>
+                            <button class="btn btn-primary mt-3" data-bs-toggle="modal" data-bs-target="#supportModal">Learn More</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Service Modals -->
+    <!-- Web Development Modal -->
+    <div class="modal fade" id="webDevModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Web Development Services</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <img src="https://picsum.photos/seed/webdev/800/400.jpg" class="img-fluid mb-3" alt="Web Development">
+                    <p>Our web development services include:</p>
+                    <ul>
+                        <li>Custom Website Design</li>
+                        <li>E-commerce Solutions</li>
+                        <li>Web Application Development</li>
+                        <li>Content Management Systems</li>
+                        <li>Website Maintenance & Support</li>
+                    </ul>
+                    <p>We use modern technologies like React, Angular, Node.js, and more to deliver high-quality web solutions.</p>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                    <a href="contact.html" class="btn btn-primary">Get Quote</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Mobile Development Modal -->
+    <div class="modal fade" id="mobileDevModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Mobile Development Services</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <img src="https://picsum.photos/seed/mobiledev/800/400.jpg" class="img-fluid mb-3" alt="Mobile Development">
+                    <p>Our mobile development services include:</p>
+                    <ul>
+                        <li>iOS App Development</li>
+                        <li>Android App Development</li>
+                        <li>Cross-Platform Development</li>
+                        <li>App Maintenance & Updates</li>
+                        <li>App Store Optimization</li>
+                    </ul>
+                    <p>We create engaging mobile experiences using React Native, Flutter, Swift, and Kotlin.</p>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                    <a href="contact.html" class="btn btn-primary">Get Quote</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4">
+                    <h5>Contact Info</h5>
+                    <p>25 Old Railway Line, Tengbeh Town<br> Phone: +23234955581<br> Email: strangesteven001@gmail.com</p>
+                </div>
+                <div class="col-md-4">
+                    <h5>Quick Links</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="services.html">Services</a></li>
+                        <li><a href="portfolio.html">Portfolio</a></li>
+                        <li><a href="blog.html">Blog</a></li>
+                        <li><a href="careers.html">Careers</a></li>
+                        <li><a href="terms.html">Terms & Privacy</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-4">
+                    <h5>Follow Us</h5>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+            </div>
+            <hr class="mt-4">
+            <div class="text-center">
+                <p>&copy; 2024 ProTech Assist SL Limited. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- WhatsApp Chat -->
+    <a href="https://wa.me/23234955581" class="whatsapp-float" target="_blank">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init({
+            duration: 1000,
+            once: true,
+            offset: 100
+        });
+
+        // Add animation to service cards on scroll
+        const observerOptions = {
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('fade-in');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.service-card').forEach(el => {
+            observer.observe(el);
+        });
+    </script>
+</body>
+
+</html>

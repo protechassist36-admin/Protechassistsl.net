@@ -1,0 +1,11 @@
+{
+    "name": "protech-website",
+    "version": "1.0.0",
+    "description": "ProTech Assist SL Limited Website",
+    "scripts": {
+        "start": "http-server -p 8000 -c-1"
+    },
+    "devDependencies": {
+        "http-server": "^14.1.1"
+    }
+}

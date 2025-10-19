@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Our Portfolio - ProTech Assist SL Limited">
+    <meta name="keywords" content="portfolio, projects, web development, mobile apps, cloud solutions">
+    <meta property="og:title" content="Portfolio - ProTech Assist SL Limited">
+    <meta property="og:description" content="Showcasing our successful projects and client solutions">
+    <meta property="og:type" content="website">
+    <title>Portfolio - ProTech Assist SL Limited</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <style>
+         :root {
+            --primary-color: #0056b3;
+            --secondary-color: #f8f9fa;
+            --text-dark: #333;
+            --text-light: #666;
+            --border-color: #dee2e6;
+            --success-color: #28a745;
+            --info-color: #17a2b8;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: var(--text-dark);
+            line-height: 1.6;
+            padding-top: 56px;
+        }
+        /* Navigation */
+        
+        .navbar {
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            background-color: white !important;
+        }
+        
+        .navbar-brand {
+            font-weight: bold;
+            color: var(--primary-color) !important;
+            display: flex;
+            align-items: center;
+            perspective: 1000px;
+        }
+        
+        .logo-circle {
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            object-fit: cover;
+            border: 2px solid #fff;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            transform-style: preserve-3d;
+            transition: transform 0.6s;
+            position: relative;
+        }
+        
+        .logo-circle:hover {
+            transform: rotateY(180deg);
+        }
+        /* Hero Section */
+        
+        .hero-section {
+            background: linear-gradient(135deg, #0056b3 0%, #007bff 100%);
+            color: white;
+            padding: 120px 0 80px;
+            margin-top: -56px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('images/portfolio-hero-bg.jpg') center/cover;
+            opacity: 0.1;
+        }
+        /* Filter Buttons */
+        
+        .filter-section {
+            background: var(--secondary-color);
+            padding: 30px 0;
+            position: sticky;
+            top: 56px;
+            z-index: 10;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+        
+        .filter-btn {
+            margin: 5px;
+            padding: 8px 20px;
+            border-radius: 20px;
+            border: 2px solid var(--primary-color);
+            color: var(--primary-color);
+            background: transparent;
+            transition: all 0.3s ease;
+        }
+        
+        .filter-btn:hover,
+        .filter-btn.active {
+            background: var(--primary-color);
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 86, 179, 0.3);
+        }
+        /* Portfolio Grid */
+        
+        .portfolio-grid {
+            padding: 40px 0;
+        }
+        
+        .portfolio-item {
+            margin-bottom: 30px;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.3s ease;
+        }
+        
+        .portfolio-item.fade-in {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .portfolio-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            height: 100%;
+        }
+        
+        .portfolio-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+        }
+        
+        .portfolio-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+        
+        .portfolio-card:hover img {
+            transform: scale(1.05);
+        }
+        
+        .portfolio-card .card-body {
+            padding: 20px;
+        }
+        
+        .portfolio-card h5 {
+            color: var(--primary-color);
+            margin-bottom: 10px;
+        }
+        
+        .portfolio-card .text-muted {
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+        }
+        /* Modal */
+        
+        .modal-content {
+            border-radius: 15px;
+            border: none;
+        }
+        
+        .modal-header {
+            background: var(--primary-color);
+            color: white;
+            border-radius: 15px 15px 0 0;
+        }
+        
+        .modal-body img {
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+        /* Animations */
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        /* Responsive */
+        
+        @media (max-width: 768px) {
+            .portfolio-card {
+                margin-bottom: 20px;
+            }
+            .filter-btn {
+                margin-bottom: 10px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-light fixed-top">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center" href="index.html">
+                <img src="images/ProTech.png" alt="ProTech Assist" height="40" class="me-2 logo-circle">
+                <span>ProTech Assist</span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+                    <li class="nav-item"><a class="nav-link" href="services.html">Services</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="portfolio.html">Portfolio</a></li>
+                    <li class="nav-item"><a class="nav-link" href="blog.html">Blog</a></li>
+                    <li class="nav-item"><a class="nav-link" href="testimonials.html">Testimonials</a></li>
+                    <li class="nav-item"><a class="nav-link" href="faq.html">FAQ</a></li>
+                    <li class="nav-item"><a class="nav-link" href="careers.html">Careers</a></li>
+                    <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Portfolio Header -->
+    <section class="hero-section">
+        <div class="container text-center">
+            <h1 class="display-4 mb-4" data-aos="fade-up">Our Portfolio</h1>
+            <p class="lead" data-aos="fade-up" data-aos-delay="100">Showcasing Our Success Stories</p>
+        </div>
+    </section>
+
+    <!-- Filter Buttons -->
+    <section class="filter-section">
+        <div class="container">
+            <div class="text-center">
+                <button class="btn filter-btn active" data-filter="all" data-aos="fade-up">All Projects</button>
+                <button class="btn filter-btn" data-filter="web" data-aos="fade-up" data-aos-delay="100">Web Development</button>
+                <button class="btn filter-btn" data-filter="mobile" data-aos="fade-up" data-aos-delay="200">Mobile Apps</button>
+                <button class="btn filter-btn" data-filter="cloud" data-aos="fade-up" data-aos-delay="300">Cloud Solutions</button>
+                <button class="btn filter-btn" data-filter="security" data-aos="fade-up" data-aos-delay="400">Security</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Portfolio Grid -->
+    <section class="portfolio-grid">
+        <div class="container">
+            <div class="row" id="portfolioGrid">
+                <!-- Project 1 -->
+                <div class="col-md-4 portfolio-item" data-category="web" data-aos="fade-up">
+                    <div class="portfolio-card">
+                        <img src="images/platform-ecommerce-uk.webp" alt="E-commerce Platform">
+                        <div class="card-body">
+                            <h5>E-commerce Platform</h5>
+                            <p class="text-muted">Web Development</p>
+                            <p class="card-text">Modern e-commerce solution with advanced features and seamless user experience.</p>
+                            <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#project1">View Details</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 2 -->
+                <div class="col-md-4 portfolio-item" data-category="mobile" data-aos="fade-up" data-aos-delay="100">
+                    <div class="portfolio-card">
+                        <img src="images/mobile-banking_24877-51896.jpg" alt="Banking App">
+                        <div class="card-body">
+                            <h5>Banking Mobile App</h5>
+                            <p class="text-muted">Mobile Development</p>
+                            <p class="card-text">Secure and user-friendly banking application with advanced features.</p>
+                            <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#project2">View Details</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 3 -->
+                <div class="col-md-4 portfolio-item" data-category="cloud" data-aos="fade-up" data-aos-delay="200">
+                    <div class="portfolio-card">
+                        <img src="images/cloud-migration-min.webp" alt="Cloud Migration">
+                        <div class="card-body">
+                            <h5>Cloud Migration</h5>
+                            <p class="text-muted">Cloud Solutions</p>
+                            <p class="card-text">Enterprise cloud migration and optimization for improved scalability.</p>
+                            <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#project3">View Details</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 4 -->
+                <div class="col-md-4 portfolio-item" data-category="security" data-aos="fade-up" data-aos-delay="300">
+                    <div class="portfolio-card">
+                        <img src="images/security-system-design-guide.jpg" alt="Security System">
+                        <div class="card-body">
+                            <h5>Security System</h5>
+                            <p class="text-muted">IT Security</p>
+                            <p class="card-text">Comprehensive security infrastructure setup for enterprise clients.</p>
+                            <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#project4">View Details</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 5 -->
+                <div class="col-md-4 portfolio-item" data-category="web" data-aos="fade-up" data-aos-delay="400">
+                    <div class="portfolio-card">
+                        <img src="images/1.avif" alt="Corporate Website">
+                        <div class="card-body">
+                            <h5>Corporate Website</h5>
+                            <p class="text-muted">Web Development</p>
+                            <p class="card-text">Professional corporate website with modern design and features.</p>
+                            <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#project5">View Details</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 6 -->
+                <div class="col-md-4 portfolio-item" data-category="mobile" data-aos="fade-up" data-aos-delay="500">
+                    <div class="portfolio-card">
+                        <img src="images/Health.jpg" alt="Healthcare App">
+                        <div class="card-body">
+                            <h5>Healthcare App</h5>
+                            <p class="text-muted">Mobile Development</p>
+                            <p class="card-text">Innovative healthcare management solution for medical facilities.</p>
+                            <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#project6">View Details</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Project Modals -->
+    <!-- Modal 1 -->
+    <div class="modal fade" id="project1" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">E-commerce Platform</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <img src="https://picsum.photos/seed/project1/800/400.jpg" class="img-fluid mb-3" alt="E-commerce Platform">
+                    <h4>Project Overview</h4>
+                    <p>A comprehensive e-commerce platform built with modern technologies, featuring advanced product management, secure payment processing, and intuitive user experience.</p>
+                    <h4>Technologies Used</h4>
+                    <ul>
+                        <li>React.js</li>
+                        <li>Node.js</li>
+                        <li>MongoDB</li>
+                        <li>Stripe API</li>
+                    </ul>
+                    <h4>Key Features</h4>
+                    <ul>
+                        <li>Responsive Design</li>
+                        <li>Secure Payment Gateway</li>
+                        <li>Inventory Management</li>
+                        <li>Order Tracking</li>
+                    </ul>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                    <a href="contact.html" class="btn btn-primary">Get Similar Solution</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal 2 -->
+    <div class="modal fade" id="project2" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Banking Mobile App</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <img src="https://picsum.photos/seed/project2/800/400.jpg" class="img-fluid mb-3" alt="Banking App">
+                    <h4>Project Overview</h4>
+                    <p>A secure and feature-rich mobile banking application that provides users with convenient access to their financial services.</p>
+                    <h4>Technologies Used</h4>
+                    <ul>
+                        <li>React Native</li>
+                        <li>Node.js</li>
+                        <li>PostgreSQL</li>
+                        <li>Plaid API</li>
+                    </ul>
+                    <h4>Key Features</h4>
+                    <ul>
+                        <li>Secure Authentication</li>
+                        <li>Real-time Transactions</li>
+                        <li>Biometric Login</li>
+                        <li>Push Notifications</li>
+                    </ul>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                    <a href="contact.html" class="btn btn-primary">Get Similar Solution</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4">
+                    <h5>Contact Info</h5>
+                    <p>25 Old Railway Line, Tengbeh Town<br> Phone: +23234955581<br> Email: strangesteven001@gmail.com</p>
+                </div>
+                <div class="col-md-4">
+                    <h5>Quick Links</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="services.html">Services</a></li>
+                        <li><a href="portfolio.html">Portfolio</a></li>
+                        <li><a href="blog.html">Blog</a></li>
+                        <li><a href="careers.html">Careers</a></li>
+                        <li><a href="terms.html">Terms & Privacy</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-4">
+                    <h5>Follow Us</h5>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+            </div>
+            <hr class="mt-4">
+            <div class="text-center">
+                <p>&copy; 2024 ProTech Assist SL Limited. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- WhatsApp Chat -->
+    <a href="https://wa.me/23234955581" class="whatsapp-float" target="_blank">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init({
+            duration: 1000,
+            once: true,
+            offset: 100
+        });
+
+        // Portfolio filter functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            const filterButtons = document.querySelectorAll('.filter-btn');
+            const portfolioItems = document.querySelectorAll('.portfolio-item');
+
+            filterButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    const filter = this.getAttribute('data-filter');
+
+                    // Update active button
+                    filterButtons.forEach(btn => btn.classList.remove('active'));
+                    this.classList.add('active');
+
+                    // Filter portfolio items
+                    portfolioItems.forEach(item => {
+                        if (filter === 'all' || item.getAttribute('data-category') === filter) {
+                            item.style.display = 'block';
+                            setTimeout(() => item.classList.add('fade-in'), 10);
+                        } else {
+                            item.style.display = 'none';
+                        }
+                    });
+                });
+            });
+        });
+    </script>
+</body>
+
+</html>
